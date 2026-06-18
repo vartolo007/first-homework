@@ -32,9 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
 const navToggle = document.getElementById('navToggle');
 const navMenu = document.querySelector('.nav-menu');
 
-navToggle?.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-});
+if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+}
 
 // Close menu when link is clicked
 document.querySelectorAll('.nav-link').forEach(link => {
