@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>طلب استشارة - Consultation Form</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- <style>
+      /* المتغيرات الأساسية للوضع المضيء والداكن */
+      :root {
+        --primary-color: #6366f1;
+        --text-dark: #1e293b;
+        --text-light: #64748b;
+        --border-color: #cbd5e1;
+        --transition: all 0.3s ease;
+      }
+
+      /* تعديل المتغيرات عند تفعيل الوضع الليلي */
+      body.dark-theme {
+        --text-dark: #f8fafc;
+        --text-light: #94a3b8;
+        --border-color: #334155;
+      }
+
+      .consultation-section {
+        padding: 5rem 2rem;
+        background: linear-gradient(135deg, #f0f9ff 0%, #fce7f3 100%);
+        min-height: 100vh;
+        transition: var(--transition);
+      }
+
+      /* تغيير خلفية القسم في الوضع الليلي */
+      body.dark-theme .consultation-section {
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      }
+
+      .consultation-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .consultation-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        padding: 3rem;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      /* تغيير خلفية البطاقة في الوضع الليلي */
+      body.dark-theme .consultation-card {
+        background: #1e293b;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .consultation-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .consultation-header h1 {
+        color: var(--text-dark);
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .consultation-header p {
+        color: var(--text-light);
+        font-size: 1.05rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: var(--transition);
+        background: white;
+        color: var(--text-dark);
+      }
+
+      /* تعديل حقول الإدخال في الوضع الليلي */
+      body.dark-theme .form-input,
+      body.dark-theme .form-select,
+      body.dark-theme .form-textarea {
+        background: #0f172a;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        background: #f8fafc;
+      }
+
+      body.dark-theme .form-input:focus,
+      body.dark-theme .form-select:focus,
+      body.dark-theme .form-textarea:focus {
+        background: #1e293b;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .checkbox-group,
+      .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .checkbox-item,
+      .radio-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        cursor: pointer;
+      }
+
+      .checkbox-item input,
+      .radio-item input {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+      }
+
+      .checkbox-label,
+      .radio-label {
+        cursor: pointer;
+        color: var(--text-dark);
+        font-weight: 500;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 1rem;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+      }
+
+      .submit-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .success-message {
+        display: none;
+        background: #d1fae5;
+        color: #065f46;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #10b981;
+      }
+
+      .error-message {
+        background: #fee2e2;
+        color: #7f1d1d;
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .consultation-card {
+          padding: 1.5rem;
+        }
+      }
+    </style> -->
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <h1>منصة التدريب</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="blog.html" class="nav-link">المدونة</a></li>
+          <li><a href="products.html" class="nav-link">المنتجات</a></li>
+          <li><a href="calculator.html" class="nav-link">الآلة الحاسبة</a></li>
+          <li>
+            <a href="consultation.html" class="nav-link active">استشارة</a>
+          </li>
+        </ul>
+
+        <button id="themeToggle" class="btn-theme-toggle">
+          🌙 الوضع الليلي
+        </button>
+
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <section class="consultation-section">
+      <div class="consultation-container">
+        <div class="consultation-card">
+          <div class="consultation-header">
+            <h1>📋 طلب استشارة</h1>
+            <p>تواصل معنا للحصول على استشارة احترافية في مجالك</p>
+          </div>
+
+          <div class="success-message" id="successMessage">
+            ✓ شكراً لك! تم استقبال طلب الاستشارة. سيتواصل معك فريقنا قريباً.
+          </div>
+
+          <form id="consultationForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">الاسم الكامل *</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  name="name"
+                  placeholder="أدخل اسمك الكامل"
+                  required
+                />
+                <div class="error-message" id="nameError"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني *</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  name="email"
+                  placeholder="example@email.com"
+                  required
+                />
+                <div class="error-message" id="emailError"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">رقم الهاتف *</label>
+                <input
+                  type="tel"
+                  class="form-input"
+                  name="phone"
+                  placeholder="+966 XX XXX XXXX"
+                  required
+                />
+                <div class="error-message" id="phoneError"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">اسم الشركة</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  name="company"
+                  placeholder="اسم شركتك (اختياري)"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">نوع الاستشارة المطلوبة *</label>
+              <div class="radio-group">
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="web"
+                    name="consultation-type"
+                    value="web-development"
+                    required
+                  />
+                  <label for="web" class="radio-label">تطوير الويب</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="mobile"
+                    name="consultation-type"
+                    value="mobile-development"
+                  />
+                  <label for="mobile" class="radio-label"
+                    >تطوير تطبيقات الموبايل</label
+                  >
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="ai"
+                    name="consultation-type"
+                    value="ai-solutions"
+                  />
+                  <label for="ai" class="radio-label"
+                    >حلول الذكاء الاصطناعي</label
+                  >
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="design"
+                    name="consultation-type"
+                    value="ui-ux-design"
+                  />
+                  <label for="design" class="radio-label"
+                    >تصميم واجهة المستخدم</label
+                  >
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    id="other"
+                    name="consultation-type"
+                    value="other"
+                  />
+                  <label for="other" class="radio-label">أخرى</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">نطاق الميزانية *</label>
+              <select class="form-select" name="budget" required>
+                <option value="">اختر نطاق الميزانية</option>
+                <option value="1000-5000">$1,000 - $5,000</option>
+                <option value="5000-10000">$5,000 - $10,000</option>
+                <option value="10000-50000">$10,000 - $50,000</option>
+                <option value="50000+">$50,000+</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">الخدمات المهتم بها</label>
+              <div class="checkbox-group">
+                <div class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    id="consulting"
+                    name="services"
+                    value="consulting"
+                  />
+                  <label for="consulting" class="checkbox-label"
+                    >الاستشارة الاستراتيجية</label
+                  >
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    id="development"
+                    name="services"
+                    value="development"
+                  />
+                  <label for="development" class="checkbox-label"
+                    >التطوير والبرمجة</label
+                  >
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    id="training"
+                    name="services"
+                    value="training"
+                  />
+                  <label for="training" class="checkbox-label"
+                    >التدريب والتطوير</label
+                  >
+                </div>
+                <div class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    id="support"
+                    name="services"
+                    value="support"
+                  />
+                  <label for="support" class="checkbox-label"
+                    >الدعم الفني المستمر</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">الإطار الزمني المتوقع *</label>
+              <select class="form-select" name="timeline" required>
+                <option value="">اختر الإطار الزمني</option>
+                <option value="urgent">عاجل (أسبوع واحد)</option>
+                <option value="soon">قريب جداً (شهر واحد)</option>
+                <option value="normal">عادي (3 أشهر)</option>
+                <option value="flexible">مرن (6 أشهر أو أكثر)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">تفاصيل المشروع والأهداف *</label>
+              <textarea
+                class="form-textarea"
+                name="details"
+                placeholder="صف مشروعك وأهدافك بالتفصيل..."
+                required
+              ></textarea>
+              <div class="error-message" id="detailsError"></div>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-item">
+                <input type="checkbox" id="terms" name="terms" required />
+                <label for="terms" class="checkbox-label"
+                  >أوافق على شروط الخصوصية والشروط العامة</label
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              ✓ إرسال طلب الاستشارة
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // برمجة تشغيل ومزامنة الوضع الليلي
+      const themeToggleBtn = document.getElementById("themeToggle");
+
+      // التحقق من الوضع المحفوظ مسبقاً في المتصفح عند تحميل الصفحة
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        themeToggleBtn.textContent = "☀️ الوضع الفاتح";
+      }
+
+      // حدث الضغط على زر تغيير الثيم
+      themeToggleBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+
+        if (document.body.classList.contains("dark-theme")) {
+          localStorage.setItem("theme", "dark");
+          themeToggleBtn.textContent = "☀️ الوضع الفاتح";
+        } else {
+          localStorage.setItem("theme", "light");
+          themeToggleBtn.textContent = "🌙 الوضع الليلي";
+        }
+      });
+
+      // منطق التحقق من الفورم وإرساله
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const formData = new FormData(
+          document.getElementById("consultationForm")
+        );
+        const data = Object.fromEntries(formData);
+        let isValid = true;
+
+        if (!data.name || data.name.length < 3) {
+          document.getElementById("nameError").textContent =
+            "⚠️ يجب إدخال اسم صحيح";
+          document.getElementById("nameError").style.display = "block";
+          isValid = false;
+        } else {
+          document.getElementById("nameError").style.display = "none";
+        }
+
+        if (!data.email || !data.email.includes("@")) {
+          document.getElementById("emailError").textContent =
+            "⚠️ يجب إدخال بريد إلكتروني صحيح";
+          document.getElementById("emailError").style.display = "block";
+          isValid = false;
+        } else {
+          document.getElementById("emailError").style.display = "none";
+        }
+
+        if (!data.phone || data.phone.length < 10) {
+          document.getElementById("phoneError").textContent =
+            "⚠️ يجب إدخال رقم هاتف صحيح";
+          document.getElementById("phoneError").style.display = "block";
+          isValid = false;
+        } else {
+          document.getElementById("phoneError").style.display = "none";
+        }
+
+        if (!data.details || data.details.length < 20) {
+          document.getElementById("detailsError").textContent =
+            "⚠️ يجب إدخال تفاصيل كافية (20 حرف على الأقل)";
+          document.getElementById("detailsError").style.display = "block";
+          isValid = false;
+        } else {
+          document.getElementById("detailsError").style.display = "none";
+        }
+
+        if (isValid) {
+          document.getElementById("successMessage").style.display = "block";
+          document.getElementById("consultationForm").reset();
+
+          setTimeout(() => {
+            document.getElementById("successMessage").style.display = "none";
+          }, 5000);
+
+          console.log("بيانات الاستشارة المرسلة:", data);
+        }
+      }
+    </script>
+  </body>
+</html>

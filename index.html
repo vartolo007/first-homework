@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عبد الرحمن الازهري - CV</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- <style>
+      .cv-section {
+        padding: 5rem 2rem;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f0f9ff 0%, #fce7f3 100%);
+      }
+
+      .cv-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      /* Profile Card */
+      .profile-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 100px;
+      }
+
+      .profile-image-container {
+        width: 100%;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      .profile-image {
+        width: 250px;
+        height: 250px;
+        border-radius: 20px;
+        object-fit: cover;
+        border: 5px solid var(--primary-color);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        margin: 0 auto;
+        display: block;
+      }
+
+      .profile-name {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        text-align: center;
+        margin: 1rem 0 0.5rem;
+      }
+
+      .profile-title {
+        text-align: center;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-info {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        color: var(--text-light);
+      }
+
+      .contact-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .contact-icon {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        min-width: 30px;
+      }
+
+      .contact-text {
+        font-size: 0.95rem;
+      }
+
+      /* CV Content */
+      .cv-content {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .cv-section-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .cv-section-title::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--secondary-color);
+        border-radius: 50%;
+      }
+
+      .info-item {
+        margin-bottom: 1.5rem;
+      }
+
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: var(--primary-color);
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .info-value {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .education-item {
+        background: linear-gradient(135deg, #f0f9ff 0%, #fce7f3 100%);
+        padding: 1.2rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .education-year {
+        font-weight: 700;
+        color: var(--primary-color);
+        font-size: 0.9rem;
+      }
+
+      .education-name {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin: 0.3rem 0;
+      }
+
+      .education-details {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .skill-category {
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+      }
+
+      .skill-category-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .skill-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .skill-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .skill-item::before {
+        content: "✓";
+        font-weight: bold;
+        color: #10b981;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .project-card {
+        background: white;
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 1.5rem;
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--primary-color);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+      }
+
+      .project-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .project-name {
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+      }
+
+      .project-description {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tech-badge {
+        display: inline-block;
+        background: var(--primary-color);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .download-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 1rem 2rem;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .download-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+      }
+
+      @media (max-width: 1024px) {
+        .cv-container {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-card {
+          position: static;
+        }
+
+        .profile-image {
+          width: 200px;
+          height: 200px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .cv-section {
+          padding: 2rem 1rem;
+        }
+
+        .cv-content {
+          padding: 1.5rem;
+        }
+
+        .skills-container {
+          grid-template-columns: 1fr;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style> -->
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <h1>منصة التدريب</h1>
+        </div>
+        <ul class="nav-menu">
+          <li>
+            <a href="index.html" class="nav-link active">السيرة الذاتية</a>
+          </li>
+          <li><a href="blog.html" class="nav-link">المدونة</a></li>
+          <li><a href="products.html" class="nav-link">المنتجات</a></li>
+          <li><a href="calculator.html" class="nav-link">الآلة الحاسبة</a></li>
+          <li><a href="consultation.html" class="nav-link">استشارة</a></li>
+        </ul>
+
+        <button id="themeToggle" class="btn-theme-toggle">
+          🌙 الوضع الليلي
+        </button>
+
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- CV Section -->
+    <section class="cv-section">
+      <div class="cv-container">
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="profile-image-container">
+            <img
+              src="images/WhatsApp Image 2026-06-17 at 14.18.09.jpeg"
+              alt="عبد الرحمن الازهري"
+              class="profile-image"
+            />
+          </div>
+          <h2 class="profile-name">عبد الرحمن الازهري</h2>
+          <p class="profile-title">مهندس برمجيات | Full Stack Developer</p>
+
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span class="contact-text">دمشق، سوريا</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📅</span>
+              <span class="contact-text">20 أغسطس 2005</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span class="contact-text">abdalrahmanalazhari2006@email.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">🔗</span>
+              <span class="contact-text">GitHub / LinkedIn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CV Content -->
+        <div class="cv-content">
+          <!-- About Section -->
+          <div class="cv-section-title">عن السيرة الذاتية</div>
+          <div class="info-item">
+            <div class="info-value">
+              مهندس برمجيات شاب متحمس بخبرة متنوعة في تطوير الويب والتطبيقات.
+              حاصل على معدل ممتاز في الثانوية العامة وحالياً طالب في جامعة دمشق
+              تخصص هندسة معلوماتية. متخصص في بناء حلول برمجية متكاملة باستخدام
+              أحدث التقنيات والأطر العمل.
+            </div>
+          </div>
+
+          <!-- Education Section -->
+          <div class="cv-section-title">التعليم</div>
+          <div class="education-item">
+            <div class="education-year">🎓 2024 - الآن</div>
+            <div class="education-name">بكالوريوس هندسة معلوماتية</div>
+            <div class="education-details">
+              جامعة دمشق - قسم تقنية المعلومات
+            </div>
+          </div>
+          <div class="education-item">
+            <div class="education-year">📚 2023 - 2024</div>
+            <div class="education-name">بكالوريوس هندسة معلوماتية</div>
+            <div class="education-details">جامعة حمص - السنة الأولى</div>
+          </div>
+          <div class="education-item">
+            <div class="education-year">🏆 2023</div>
+            <div class="education-name">الثانوية العامة</div>
+            <div class="education-details">معدل: 96% - علمي (دمشق)</div>
+          </div>
+
+          <!-- Skills Section -->
+          <div class="cv-section-title">المهارات</div>
+          <div class="skills-container">
+            <div class="skill-category">
+              <div class="skill-category-title">💻 لغات البرمجة</div>
+              <div class="skill-list">
+                <div class="skill-item">Java</div>
+                <div class="skill-item">PHP</div>
+                <div class="skill-item">C++</div>
+                <div class="skill-item">JavaScript</div>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-category-title">🛠️ أدوات وأطر عمل</div>
+              <div class="skill-list">
+                <div class="skill-item">Laravel</div>
+                <div class="skill-item">React</div>
+
+                <div class="skill-item">Three.js</div>
+                <div class="skill-item">Bootstrap</div>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-category-title">🗄️ قواعد البيانات</div>
+              <div class="skill-list">
+                <div class="skill-item">MySQL</div>
+                <div class="skill-item">SQL</div>
+                <div class="skill-item">Database Design</div>
+                <div class="skill-item">Query Optimization</div>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-category-title">⭐ مهارات إضافية</div>
+              <div class="skill-list">
+                <div class="skill-item">Debugging</div>
+                <div class="skill-item">Problem Solving</div>
+                <div class="skill-item">Presentation</div>
+                <div class="skill-item">Fast Learning</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects Section -->
+          <div class="cv-section-title">المشاريع</div>
+          <div class="projects-grid">
+            <div class="project-card">
+              <div class="project-icon">🍽️</div>
+              <div class="project-name">نظام إدارة مطعم</div>
+              <div class="project-description">
+                نظام متكامل لإدارة الطلبات والفواتير والقوائم الغذائية مع واجهة
+                رسومية احترافية
+              </div>
+              <div class="project-tech">
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">OOP</span>
+                <span class="tech-badge">SQL</span>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-icon">🏡</div>
+              <div class="project-name">CozyKeys</div>
+              <div class="project-description">
+                منصة حجز الشقق السكنية مع تطبيق موبايل متكامل وواجهة ويب تفاعلية
+              </div>
+              <div class="project-tech">
+                <span class="tech-badge">Laravel</span>
+                <span class="tech-badge">Flutter</span>
+                <span class="tech-badge">MySQL</span>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-icon">🎉</div>
+              <div class="project-name">Eventak</div>
+              <div class="project-description">
+                منصة تنظيم الفعاليات وحجز الصالات مع إدارة شاملة للحضور
+                والحجوزات
+              </div>
+              <div class="project-tech">
+                <span class="tech-badge">Laravel</span>
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">MySQL</span>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-icon">⚛️</div>
+              <div class="project-name">محاكاة بندول نيوتن</div>
+              <div class="project-description">
+                تجربة تفاعلية ثلاثية الأبعاد لمحاكاة حركة بندول نيوتن وانتقال
+                الطاقة
+              </div>
+              <div class="project-tech">
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Three.js</span>
+                <span class="tech-badge">WebGL</span>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-icon">💼</div>
+              <div class="project-name">منصة التدريب</div>
+              <div class="project-description">
+                منصة تعليمية متكاملة تجمع بين المحفظة والمدونة والآلة الحاسبة
+                ونموذج الاستشارة
+              </div>
+              <div class="project-tech">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+                <span class="tech-badge">JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="download-btn">📥 تحميل السيرة الذاتية</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>عن الموقع</h4>
+            <p>منصة تعليمية رائدة توفر أفضل المحتوى التدريبي</p>
+          </div>
+          <div class="footer-section">
+            <h4>الروابط السريعة</h4>
+            <ul>
+              <li><a href="index.html">السيرة الذاتية</a></li>
+              <li><a href="portfolio.html">محفظتي</a></li>
+              <li><a href="consultation.html">استشارة</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>متابعنا</h4>
+            <div class="social-links">
+              <a href="#" class="social-icon">f</a>
+              <a href="#" class="social-icon">t</a>
+              <a href="#" class="social-icon">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 عبد الرحمن الازهري. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>معرض المنتجات - Product Gallery</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+    />
+    <!-- <style>
+      /* ================= حل مشكلة تداخل ونصوص شريط التنقل (Navbar) ================= */
+      .navbar {
+        background-color: white !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 0.8rem 0 !important;
+        width: 100%;
+        display: block !important;
+      }
+
+      .nav-container {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        width: 100%;
+        flex-wrap: nowrap !important;
+      }
+
+      .logo {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.5rem;
+        flex-shrink: 0 !important;
+      }
+
+      .logo h1 {
+        font-size: 1.4rem !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        color: #1e293b;
+      }
+
+      .nav-menu {
+        display: flex !important;
+        gap: 1.8rem !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex-direction: row !important;
+      }
+
+      .nav-link {
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        color: #475569 !important;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #6366f1 !important;
+      }
+
+      .nav-toggle {
+        display: none !important;
+      }
+
+      /* ================= التنسيقات الجديدة للتنبيهات والسلة المخصصة ================= */
+      
+      /* 1. النافذة المنبثقة للسلة (Modal) */
+      .custom-modal {
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.6); /* خلفية معتمة */
+        backdrop-filter: blur(4px); /* تأثير ضبابي عصري */
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-card {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        border-radius: 20px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        animation: slideUp 0.3s ease-out;
+      }
+
+      @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      .modal-header-custom {
+        background: #f8fafc;
+        padding: 1.2rem 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header-custom h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        color: #1e293b;
+        font-weight: 700;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: #94a3b8;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+      }
+
+      .close-btn:hover {
+        color: #ef4444;
+      }
+
+      .modal-body-custom {
+        padding: 1.5rem;
+        max-height: 350px;
+        overflow-y: auto;
+      }
+
+      /* سطر المنتج داخل السلة */
+      .cart-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .cart-item-row:last-child {
+        border-bottom: none;
+      }
+
+      .item-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .item-title {
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .item-price-tag {
+        color: #6366f1;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      .btn-delete-item {
+        background: #fee2e2;
+        color: #ef4444;
+        border: none;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-delete-item:hover {
+        background: #ef4444;
+        color: white;
+      }
+
+      .empty-message {
+        text-align: center;
+        color: #94a3b8;
+        padding: 2rem 0;
+        font-size: 1.1rem;
+      }
+
+      .modal-footer-custom {
+        background: #f8fafc;
+        padding: 1.2rem 1.5rem;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .total-label {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      .total-amount {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #6366f1;
+      }
+
+      /* 2. شريط التنبيه الطائر (Toast Notification) */
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 90%;
+        max-width: 350px;
+      }
+
+      .custom-toast {
+        background: #0f172a;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+        animation: fadeInDown 0.3s ease-out, fadeOutUp 0.3s ease-in 2s forwards;
+      }
+
+      @keyframes fadeInDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+
+      @keyframes fadeOutUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-20px); opacity: 0; }
+      }
+
+      /* ================= باقي تنسيقات معرض المنتجات الأصلية ================= */
+      .products-section {
+        padding: 5rem 2rem;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s ease;
+        position: relative;
+        border: 2px solid transparent;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        border-color: #6366f1;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 220px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        color: white;
+        position: relative;
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #10b981;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .product-info {
+        padding: 1.5rem;
+      }
+
+      .product-name {
+        color: #1e293b;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .product-description {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+      }
+
+      .product-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .price {
+        font-size: 1.5rem;
+        color: #6366f1;
+        font-weight: bold;
+      }
+
+      .price-unit {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+
+      .rating {
+        color: #fbbf24;
+        font-size: 0.9rem;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .btn-add-cart {
+        flex: 1;
+        padding: 0.8rem;
+        background: #6366f1;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .btn-add-cart:hover {
+        background: #4f46e5;
+        transform: scale(1.05);
+      }
+
+      .btn-wishlist {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #6366f1;
+        background: white;
+        color: #6366f1;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s ease;
+        font-size: 1.2rem;
+      }
+
+      .btn-wishlist:hover {
+        background: #6366f1;
+        color: white;
+      }
+
+      .filter-section {
+        background: #f8fafc;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter-label {
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .filter-select {
+        padding: 0.6rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+
+      .cart-badge {
+        position: fixed;
+        bottom: 2rem;
+        left: 2rem;
+        background: #6366f1;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        z-index: 50;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        left: -8px;
+        background: #ec4899;
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+    </style> -->
+  </head>
+  <body>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="cartModal" class="custom-modal">
+      <div class="modal-card">
+        <div class="modal-header-custom">
+          <h3>سلة التسوق 🛒</h3>
+          <button class="close-btn" onclick="closeCart()">&times;</button>
+        </div>
+        <div class="modal-body-custom" id="cartItemsList">
+          </div>
+        <div class="modal-footer-custom">
+          <span class="total-label">الإجمالي الكلي:</span>
+          <span class="total-amount" id="cartTotalAmount">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <h1>منصة التدريب</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="blog.html" class="nav-link">المدونة</a></li>
+          <li><a href="products.html" class="nav-link active">المنتجات</a></li>
+          <li><a href="calculator.html" class="nav-link">الآلة الحاسبة</a></li>
+          <li><a href="consultation.html" class="nav-link">استشارة</a></li>
+        </ul>
+      
+        <button id="themeToggle" class="btn-theme-toggle">🌙 الوضع الليلي</button>
+
+    <button class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+      </div>
+    </nav>
+
+    <section class="products-section">
+      <div class="container">
+        <h1 class="section-title">معرض المنتجات</h1>
+
+        <div class="filter-section">
+          <span class="filter-label">الفرز والتصفية:</span>
+          <select class="filter-select" id="categoryFilter">
+            <option value="all">جميع الفئات</option>
+            <option value="courses">الدورات</option>
+            <option value="books">الكتب الإلكترونية</option>
+            <option value="templates">قوالب</option>
+          </select>
+          <select class="filter-select" id="priceFilter">
+            <option value="all">جميع الأسعار</option>
+            <option value="low">0 - 50 دولار</option>
+            <option value="mid">50 - 150 دولار</option>
+            <option value="high">أعلى من 150 دولار</option>
+          </select>
+        </div>
+
+        <div class="product-grid">
+          <div class="product-card product-item" data-category="courses" data-price="49">
+            <div class="product-image">
+              📚
+              <div class="product-badge">جديد</div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">دورة تطوير الويب</div>
+              <div class="product-description">تعلم HTML, CSS, JavaScript من الصفر</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$49</div>
+                  <div class="price-unit">شامل الدعم</div>
+                </div>
+                <div class="rating">★★★★★ (150)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('دورة تطوير الويب', 49)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">UI/UX</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card product-item" data-category="courses" data-price="79">
+            <div class="product-image">
+              🎨
+              <div class="product-badge">محبوب</div>
+            </div>
+            <div class="product-info">
+              <div class="product-name">دورة تصميم UI/UX</div>
+              <div class="product-description">احترف تصميم الواجهات الحديثة</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$79</div>
+                  <div class="price-unit">شامل الدعم</div>
+                </div>
+                <div class="rating">★★★★★ (120)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('دورة تصميم UI/UX', 79)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">♡</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card product-item" data-category="books" data-price="29">
+            <div class="product-image">📖</div>
+            <div class="product-info">
+              <div class="product-name">كتاب البرمجة</div>
+              <div class="product-description">شامل لأساسيات البرمجة بلغات مختلفة</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$29</div>
+                  <div class="price-unit">رقمي فقط</div>
+                </div>
+                <div class="rating">★★★★☆ (85)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('كتاب البرمجة', 29)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">♡</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card product-item" data-category="templates" data-price="39">
+            <div class="product-image">🎯</div>
+            <div class="product-info">
+              <div class="product-name">قالب موقع احترافي</div>
+              <div class="product-description">قالب HTML5 جاهز للاستخدام</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$39</div>
+                  <div class="price-unit">ترخيص مدى الحياة</div>
+                </div>
+                <div class="rating">★★★★★ (95)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('قالب موقع احترافي', 39)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">♡</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card product-item" data-category="courses" data-price="99">
+            <div class="product-image">🤖</div>
+            <div class="product-info">
+              <div class="product-name">دورة الذكاء الاصطناعي</div>
+              <div class="product-description">فهم شامل لـ AI و Machine Learning</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$99</div>
+                  <div class="price-unit">شامل الدعم</div>
+                </div>
+                <div class="rating">★★★★★ (200)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('دورة الذكاء الاصطناعي', 99)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">♡</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card product-item" data-category="templates" data-price="49">
+            <div class="product-image">💼</div>
+            <div class="product-info">
+              <div class="product-name">قالب قالب لوحة تحكم</div>
+              <div class="product-description">قالب متقدم لإدارة البيانات</div>
+              <div class="product-price">
+                <div>
+                  <div class="price">$49</div>
+                  <div class="price-unit">ترخيص مدى الحياة</div>
+                </div>
+                <div class="rating">★★★★☆ (110)</div>
+              </div>
+              <div class="product-actions">
+                <button class="btn-add-cart" onclick="addToCart('قالب لوحة تحكم', 49)">أضف للسلة</button>
+                <button class="btn-wishlist" onclick="toggleWishlist(this)">♡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cart-badge" id="cartBadge" onclick="showCart()">
+      🛒
+      <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>عن الموقع</h4>
+            <p>منصة تعليمية رائدة توفر أفضل المحتوى التدريبي</p>
+          </div>
+          <div class="footer-section">
+            <h4>الروابط السريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="products.html">المنتجات</a></li>
+              <li><a href="consultation.html">استشارة</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#" class="social-icon">f</a>
+              <a href="#" class="social-icon">t</a>
+              <a href="#" class="social-icon">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 منصة التدريب. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      let cart = [];
+
+      // دالة إضافة منتج إلى السلة مع إظهار تنبيه طائر مخصص
+      function addToCart(product, price) {
+        cart.push({ product, price });
+        updateCartCount();
+        showToast(`تم إضافة "${product}" إلى السلة! 🎉`);
+      }
+
+      // تحديث رقم شارة السلة الزرقاء
+      function updateCartCount() {
+        document.getElementById("cartCount").textContent = cart.length;
+      }
+
+      // دالة تشغيل التنبيه المخصص العلوي والذكي
+      function showToast(message) {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        toast.className = "custom-toast";
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        // حذف التنبيه تلقائياً بعد انتهاء تأثير الأنيكيشن (2.3 ثانية)
+        setTimeout(() => {
+          toast.remove();
+        }, 2300);
+      }
+
+      // فتح نافذة السلة واستعراض العناصر مع خيار الحذف
+      function showCart() {
+        const modal = document.getElementById("cartModal");
+        const listContainer = document.getElementById("cartItemsList");
+        const totalElement = document.getElementById("cartTotalAmount");
+
+        listContainer.innerHTML = ""; // تصفير المحتوى السابق لإعادة البناء المحدث
+
+        if (cart.length === 0) {
+          listContainer.innerHTML = '<div class="empty-message">السلة فارغة حالياً 🛒</div>';
+          totalElement.textContent = "$0";
+        } else {
+          let total = 0;
+          cart.forEach((item, index) => {
+            total += item.price;
+            
+            const row = document.createElement("div");
+            row.className = "cart-item-row";
+            row.innerHTML = `
+              <div class="item-details">
+                <span class="item-title">${item.product}</span>
+                <span class="item-price-tag">$${item.price}</span>
+              </div>
+              <button class="btn-delete-item" onclick="removeFromCart(${index})">حذف ❌</button>
+            `;
+            listContainer.appendChild(row);
+          });
+          totalElement.textContent = `$${total}`;
+        }
+        modal.style.display = "flex";
+      }
+
+      // دالة إغلاق السلة
+      function closeCart() {
+        document.getElementById("cartModal").style.display = "none";
+      }
+
+      // دالة حذف منتج معين بالـ Index وإعادة تحديث البيانات فوراً
+      function removeFromCart(index) {
+        cart.splice(index, 1); // حذف العنصر المحدد من المصفوفة
+        updateCartCount();     // تحديث الرقم الخارجي للسلة
+        showCart();            // إعادة تشغيل السلة لعرض البيانات المحدثة وحساب الإجمالي الجديد
+      }
+
+      // إغلاق النافذة المنبثقة عند الضغط في أي مكان خارج بطاقة السلة الكلية
+      window.onclick = function(event) {
+        const modal = document.getElementById("cartModal");
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      }
+
+      function toggleWishlist(btn) {
+        btn.style.color =
+          btn.style.color === "rgb(236, 72, 153)" ? "" : "rgb(236, 72, 153)";
+        btn.style.borderColor = btn.style.color;
+        btn.textContent = btn.style.color === "rgb(236, 72, 153)" ? "♥" : "♡";
+      }
+    </script>
+  </body>
+</html>

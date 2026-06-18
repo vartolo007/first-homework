@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المدونة - Blog</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- <style>
+      .blog-section {
+        padding: 5rem 2rem;
+        background-color: var(--light-bg);
+      }
+
+      /* تعديل الشبكة لتصبح قائمة عمودية (مقال تحت مقال) بعرض مريح جداً */
+      .blog-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        max-width: 850px; /* تجعل المقال عريضاً ومناسباً للقراءة */
+        margin: 2rem auto 0;
+      }
+
+      /* تكبير حجم بطاقة المقال وتجهيزها للتمدد */
+      .blog-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* تعديل الهيدر ليناسب التصميم العمودي العريض */
+      .blog-header {
+        height: 140px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+      }
+
+      .blog-body {
+        padding: 2rem; /* زيادة الحشوة لتكبير المقال */
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .blog-date {
+        color: var(--primary-color);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+      }
+
+      /* تكبير الخطوط عناوين المقالات */
+      .blog-card h3 {
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        line-height: 1.4;
+        font-size: 1.5rem; /* تكبير العنوان */
+      }
+
+      /* تكبير حجم نص المختصر للمقال */
+      .blog-excerpt {
+        color: var(--text-light);
+        font-size: 1.05rem; /* تكبير الخط */
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      /* مساحة النص الكامل (مخفية تلقائياً وتظهر بتأثير سلس) */
+      .blog-full-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-in-out, margin 0.3s ease,
+          padding 0.3s ease;
+        color: #333;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        border-top: 1px dashed var(--border-color);
+        opacity: 0;
+        transition: opacity 0.4s ease, max-height 0.5s ease-in-out;
+      }
+
+      /* الحالة عندما يتم فتح المقال وتكبير المساحة */
+      .blog-card.expanded .blog-full-content {
+        max-height: 1000px; /* مساحة كافية للنص الممتد */
+        opacity: 1;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+      }
+
+      .blog-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.2rem;
+        margin-top: 1rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .blog-author {
+        font-size: 0.9rem;
+        color: var(--text-light);
+      }
+
+      .read-more {
+        color: var(--primary-color);
+        font-weight: 700;
+        text-decoration: none;
+        transition: var(--transition);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .read-more:hover {
+        color: var(--secondary-color);
+      }
+
+      .category-filter {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .filter-btn {
+        padding: 0.6rem 1.5rem;
+        border: 2px solid var(--primary-color);
+        background: white;
+        color: var(--primary-color);
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      /* ==========================================
+         تخصيص ألوان عناصر المدونة عند تفعيل الوضع الليلي
+         ========================================== */
+      .dark-theme .blog-card {
+        background: #1e1e2e;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+      .dark-theme .blog-card h3 {
+        color: #ffffff;
+      }
+      .dark-theme .blog-excerpt {
+        color: #b1b1b7;
+      }
+      .dark-theme .blog-full-content {
+        color: #e1e1e7;
+        border-top-color: #3f3f46;
+      }
+      .dark-theme .filter-btn {
+        background: #2a2a3a;
+        color: #ffffff;
+        border-color: var(--primary-color);
+      }
+      .dark-theme .filter-btn.active {
+        background: var(--primary-color);
+        color: white;
+      }
+      .dark-theme .blog-author {
+        color: #a1a1aa;
+      }
+      /* تحويل خلفية قسم المدونة بالكامل عند تفعيل الوضع الليلي */
+      .dark-theme .blog-section {
+        background-color: #0f0f16; /* لون غامق مريح للعين ومتناسق مع البطاقات */
+      }
+
+      /* تفتيح نص الوصف الصغير تحت العنوان الرئيسي */
+      .dark-theme .section-title,
+      .dark-theme .blog-section p {
+        color: #ffffff !important;
+      }
+    </style> -->
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <span class="logo-icon">🚀</span>
+          <h1>منصة التدريب</h1>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+          <li><a href="blog.html" class="nav-link active">المدونة</a></li>
+          <li><a href="products.html" class="nav-link">المنتجات</a></li>
+          <li><a href="calculator.html" class="nav-link">الآلة الحاسبة</a></li>
+          <li><a href="consultation.html" class="nav-link">استشارة</a></li>
+        </ul>
+
+        <button id="themeToggle" class="btn-theme-toggle">
+          🌙 الوضع الليلي
+        </button>
+
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <section class="blog-section">
+      <div class="container">
+        <h1 class="section-title">المدونة</h1>
+        <p
+          style="
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+          "
+        >
+          مقالات وتقارير تاريخية وحديثة عن التطور التكنولوجي (إجمالي المقالات:
+          34)
+        </p>
+
+        <div class="category-filter">
+          <button class="filter-btn active" onclick="filterPosts('all', event)">
+            الكل
+          </button>
+          <button class="filter-btn" onclick="filterPosts('web', event)">
+            تطوير الويب
+          </button>
+          <button class="filter-btn" onclick="filterPosts('ai', event)">
+            الذكاء الاصطناعي
+          </button>
+          <button class="filter-btn" onclick="filterPosts('history', event)">
+            التاريخ
+          </button>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>عن الموقع</h4>
+            <p>منصة تعليمية رائدة توفر أفضل المحتوى التدريبي</p>
+          </div>
+          <div class="footer-section">
+            <h4>الروابط السريعة</h4>
+            <ul>
+              <li><a href="index.html">الرئيسية</a></li>
+              <li><a href="blog.html">المدونة</a></li>
+              <li><a href="consultation.html">استشارة</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تابعنا</h4>
+            <div class="social-links">
+              <a href="#" class="social-icon">f</a>
+              <a href="#" class="social-icon">t</a>
+              <a href="#" class="social-icon">in</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 منصة التدريب. جميع الحقوق محفوظة.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const articles = [
+        {
+          id: 1,
+          category: "web",
+          emoji: "💻",
+          date: "16 يونيو 2026",
+          author: "أحمد محمد",
+          title: "مستقبل تطوير الويب مع WebAssembly",
+          excerpt:
+            "تعرف على كيفية تشغيل لغات النظام مثل Rust وC++ داخل المتصفح مباشرة بسرعات فائقة.",
+          fullContent:
+            "تقنية WebAssembly (Wasm) تمثل قفزة ثورية في عالم الويب؛ حيث تتيح للمطورين كتابة أكواد برمجية معقدة بلغات عالية الأداء وتشغيلها داخل المتصفح بأمان وبسرعة قريبة جداً من التطبيقات المكتبية الحقيقية. هذا يفتح الباب لتطوير ألعاب ثلاثية الأبعاد، برامج تعديل الفيديو، وتطبيقات الهندسة المعقدة دون الحاجة لتحميل أي برامج خارجية على الكمبيوتر.",
+        },
+        {
+          id: 2,
+          category: "ai",
+          emoji: "🤖",
+          date: "15 يونيو 2026",
+          author: "سارة علي",
+          title: "الذكاء الاصطناعي التوليدي ومستقبل الإبداع",
+          excerpt:
+            "كيف تعيد النماذج اللغوية الكبيرة صياغة مفاهيم الكتابة، البرمجة، والتصميم الرقمي في عصرنا الحالي.",
+          fullContent:
+            "تجاوز الذكاء الاصطناعي مجرد تحليل البيانات إلى مرحلة الابتكار وتوليد المحتوى. النماذج الحديثة قادرة على صياغة نصوص أدبية وتقنية، كتابة وتصحيح الأكواد البرمجية، وحتى تصميم واجهات مستخدم كاملة بناءً على وصف نصي بسيط. هذا التطور يحتم على صناع المحتوى والمبرمجين تبني هذه الأدوات لرفع جودة وسرعة إنتاجهم البرمجي والفني.",
+        },
+        {
+          id: 3,
+          category: "history",
+          emoji: "📚",
+          date: "14 يونيو 2026",
+          author: "محمود حسن",
+          title: "آلان تورينج: الأب الروحي للحوسبة الحديثة",
+          excerpt:
+            "رحلة تاريخية مشوقة في حياة العالم الذي وضع حجر الأساس النظري للذكاء الاصطناعي والآلات الرقمية.",
+          fullContent:
+            "يعتبر العالم البريطاني آلان تورينج أول من صاغ المفهوم الرياضي للحاسوب الشامل عبر نموذج 'آلة تورينج'. خلال الحرب العالمية الثانية، قاد الفريق الذي نجح في كسر شفرة 'إنيجما' الألمانية المعقدة مما ساهم في إنقاذ ملايين الأرواح. كما أنه وضع 'اختبار تورينج' الشهير لتقييم ذكاء الآلات، والذي ما زال مرجعاً أساسياً حتى يومنا هذا في علوم الحاسوب والذكاء الاصطناعي.",
+        },
+        {
+          id: 4,
+          category: "web",
+          emoji: "🎨",
+          date: "13 يونيو 2026",
+          author: "نور حسن",
+          title: "أهمية كود CSS النظيف وقابلية الصيانة",
+          excerpt:
+            "طرق وأساليب تنظيم الأنماط البرمجية باستخدام المتغيرات والمنهجيات الحديثة لضمان مرونة الواجهات.",
+          fullContent:
+            "كتابة كود CSS عشوائي قد يسهل العمل في البداية، لكنه يتحول لكابوس عند توسع المشروع. الممارسات الحديثة تنص على ضرورة استخدام متغيرات CSS (CSS Variables) لتوحيد الألوان والخطوط، واستخدام منهجيات مثل BEM لتسمية العناصر، والاعتماد على التصميم الموديولي. هذا يضمن إمكانية تعديل ثيم الموقع بالكامل في ثمانٍ معدودة ومن ملف واحد فقط دون تضارب القواعد.",
+        },
+        {
+          id: 5,
+          category: "ai",
+          emoji: "🧠",
+          date: "12 يونيو 2026",
+          author: "فاطمة أحمد",
+          title: "كيف تفهم الشبكات العصبية الاصطناعية الصور؟",
+          excerpt:
+            "شرح تفصيلي مبسط لآلية عمل الشبكات التلافيفية (CNN) في تمييز الأشكال والوجوه داخل الصور.",
+          fullContent:
+            "تعتمد خوارزميات الرؤية الحاسوبية على الشبكات العصبية التلافيفية (Convolutional Neural Networks). تعمل هذه الشبكات بمحاكاة القشرة البصرية لدى الإنسان؛ حيث تقوم بتقسيم الصورة إلى مصفوفات رقمية صغيرة، ثم تبدأ باستخراج الحواف والخطوط البسيطة، لتنتقل في الطبقات الأعمق لتركيب الأشكال الكاملة مثل العيون أو الإطارات، مما يسمح للآلة بتمييز العناصر بدقة متناهية تفوق البشر أحياناً.",
+        },
+        {
+          id: 6,
+          category: "history",
+          emoji: "🌐",
+          date: "11 يونيو 2026",
+          author: "علي محمود",
+          title: "مشروع أربرانت: البذرة الأولى لشبكة الإنترنت",
+          excerpt:
+            "كيف ساهمت الأبحاث العسكرية والجامعية في الستينيات في بناء شبكة البيانات التي غيرت شكل العالم.",
+          fullContent:
+            "بدأ الإنترنت كشروع يحمل اسم ARPANET ممول من وزارة الدفاع الأمريكية بالتعاون مع جامعات كبرى. كان الهدف بناء شبكة اتصالات لامركزية تستطيع الصمود وتبادل البيانات حتى لو تم تدمير أجزاء منها. نجاح المشروع في نقل أول رسالة بين حاسوبين عام 1969 وضع المبادئ الأساسية لتقسية الحزم (Packet Switching) وبروتوكولات الاتصال التي يقوم عليها إنترنت اليوم.",
+        },
+        {
+          id: 7,
+          category: "web",
+          emoji: "⚡",
+          date: "10 يونيو 2026",
+          author: "خالد وليد",
+          title: "أطر العمل الحديثة: هل تختار React أم Vue؟",
+          excerpt:
+            "مقارنة برمجية حيادية بين أشهر أدوات جافا سكريبت لبناء واجهات المستخدم التفاعلية.",
+          fullContent:
+            "تعد React من فيسبوك الخيار الأكثر طلباً في سوق العمل العالمي بفضل نظامها المرن والمدعوم بمجتمع مطورين ضخم، بينما تتميز Vue بوضوحها الفائق ومنحنى تعلمها السلس الذي يجعلها المفضلة للمشاريع السريعة والمتوسطة. كلاهما يعتمد على مفهوم المكونات (Components) والـ Virtual DOM، والاختيار بينهما يعتمد بالكامل على حجم الفريق وطبيعة المشروع البرمجي.",
+        },
+        {
+          id: 8,
+          category: "ai",
+          emoji: "🎯",
+          date: "09 يونيو 2026",
+          author: "رنا يوسف",
+          title: "خوارزميات البحث واتخاذ القرار في الذكاء الاصطناعي",
+          excerpt:
+            "كيف تستخدم الآلات والبرمجيات الذكية خوارزميات البحث الذكي للوصول لأفضل المسارات لحل المشكلات.",
+          fullContent:
+            "تعتبر خوارزميات البحث مثل A* وMinimax حجر الزاوية في جعل الآلات تتخذ قرارات منطقية. تُستخدم هذه الأساليب في برمجيات الألعاب كالشطرنج لحساب ملايين الاحتمالات واختيار النقلة الأمثل، كما تعتمد عليها تطبيقات الخرائط لحساب أسرع طريق للوصول للوجهة مع مراعاة الازدحام المروري، مما يعكس الذكاء في حل المسائل الرياضية المعقدة.",
+        },
+        {
+          id: 9,
+          category: "history",
+          emoji: "👩‍💻",
+          date: "08 يونيو 2026",
+          author: "عمر فاروق",
+          title: "إيدا لوفليس: أول مبرمجة في تاريخ البشرية",
+          excerpt:
+            "قصة العالمة الاستثنائية التي كتبت أول خوارزمية حاسوبية مخصصة للتشغيل على محرك بابيج التحليلي.",
+          fullContent:
+            "في منتصف القرن التاسع عشر، عملت عالمة الرياضيات إيدا لوفليس مع تشارلز بابيج على تصميمه لـ 'المحرك التحليلي' (وهو حاسوب ميكانيكي نظري). أدركت إيدا أن الآلة قادرة على معالجة ما هو أبعد من مجرد الأرقام، وكتبت خوارزمية مفصلة لحساب أرقام برنولي باستخدام الآلة، لتسجل اسمها رسمياً كأول شخص يضع كوداً برمجياً في التاريخ.",
+        },
+        {
+          id: 10,
+          category: "web",
+          emoji: "📦",
+          date: "07 يونيو 2026",
+          author: "منى كريم",
+          title: "تحسين أداء المواقع باستخدام تقنيات الكاش",
+          excerpt:
+            "كيف يساهم التخزين المؤقت للملفات في تسريع التصفح وتخفيف الضغط على خوادم الاستضافة.",
+          fullContent:
+            "آلية الـ Caching تعمل على حفظ نسخة من ملفات الموقع الثابتة (مثل الصور، ملفات الـ CSS والـ JS) إما في متصفح المستخدم أو في خوادم وسيطة (CDNs). عندما يعود الزائر للموقع مرة أخرى، يتم تحميل هذه الملفات فوراً من جهازه بدلاً من طلبها مجدداً من السيرفر الأساسي، مما يقلل وقت التحميل من ثوانٍ إلى أجزاء من الثانية ويوفر استهلاك البيانات.",
+        },
+        {
+          id: 11,
+          category: "ai",
+          emoji: "🔬",
+          date: "06 يونيو 2026",
+          author: "ياسر قاسم",
+          title: "مفهوم التعلم العميق وفارقه عن التعلم الآلي",
+          excerpt:
+            "لماذا يحتاج التعلم العميق إلى كميات ضخمة من البيانات وطاقة معالجة قوية؟",
+          fullContent:
+            "التعلم العميق هو فرع متقدم من التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات تحاكي خلايا الدماغ البشري. الفارق الأساسي هو أن التعلم الآلي التقليدي يتطلب من المبرمج تحديد الخصائص يدوياً، بينما التعلم العميق يستخلص الخصائص والميزات من البيانات الخام مباشرة بشكل تلقائي، بشرط توفر ملايين السجلات وأجهزة معالجة رسومية (GPUs) خارقة القوة.",
+        },
+        {
+          id: 12,
+          category: "history",
+          emoji: "💾",
+          date: "05 يونيو 2026",
+          author: "هاني جميل",
+          title: "قصة اختراع لغة C وتأثيرها الممتد حتى اليوم",
+          excerpt:
+            "كيف قام دينيس ريتشي بتطوير اللغة التي أصبحت الأساس المتين لمعظم الأنظمة الحديثة.",
+          fullContent:
+            "تم تطوير لغة C في مختبرات بيل بالولايات المتحدة بين عامي 1972 و1973 بواسطة دينيس ريتشي لإعادة كتابة نظام التشغيل UNIX. تميزت اللغة بجمعها بين كفاءة لغات المستوى المنخفض وقوة لغات المستوى العالي. حتى يومنا هذا، فإن نواة أنظمة Windows وLinux وmacOS ومعظم الأجهزة المدمجة مكتوبة بلغة C أو مشتقاتها مباشرة.",
+        },
+        {
+          id: 13,
+          category: "web",
+          emoji: "📱",
+          date: "04 يونيو 2026",
+          author: "mريم خالد",
+          title: "تصميم المواقع المتجاوبة مع كافة الشاشات",
+          excerpt:
+            "استراتيجيات استخدام الـ Media Queries لتعديل الواجهات البرمجية لتناسب الهواتف الذكية.",
+          fullContent:
+            "التصميم المتجاوب (Responsive Web Design) يضمن أن يبدو موقعك رائعاً سواء تم فتحه من شاشة هاتف ذكي صغيرة أو شاشة كمبيوتر مكتبية ضخمة. يتم ذلك برمجياً باستخدام الـ Flexbox و CSS Grid بالإضافة إلى الـ Media Queries التي تقوم بفحص عرض الشاشة وتطبيق تنسيقات مخصصة ديناميكياً لتوفير أفضل تجربة تصفح ممكنة للمستخدم.",
+        },
+        {
+          id: 14,
+          category: "ai",
+          emoji: "💬",
+          date: "03 يونيو 2026",
+          author: "طارق زياد",
+          title: "معالجة اللغات الطبيعية وفهم النص البشري",
+          excerpt:
+            "الآلية البرمجية لتحليل وفهم اللغات البشرية لبناء روبوتات دردشة تفاعلية وممتازة.",
+          fullContent:
+            "تقنية معالجة اللغات الطبيعية (NLP) تدمج بين علوم اللغويات وعلوم الحاسوب لتمكين الآلة من قراءة، وفهم، واستخراج المعاني من الكلمات البشرية. من خلال تقنيات مثل Tokenization والـ Word Embeddings، تتحول الكلمات العادية إلى متجهات رياضية يستطيع الذكاء الاصطناعي معالجتها بدقة للرد على الاستفسارات، الترجمة الفورية، أو تحليل المشاعر.",
+        },
+        {
+          id: 15,
+          category: "history",
+          emoji: "🧱",
+          date: "02 يونيو 2026",
+          author: "وليد سعد",
+          title: "حاسوب ENIAC: خطوة البشرية الأولى نحو الرقمية",
+          excerpt:
+            "نظرة تاريخية على أول حاسوب رقمي إلكتروني عالي السرعة قابل لإعادة البرمجة بالكامل في العالم.",
+          fullContent:
+            "تم الكشف عن حاسوب ENIAC عام 1946، وكان يزن أكثر من 27 طناً ويحتل مساحة غرفة كاملة بمساحة 167 متراً مربعاً. كان يعتمد على الصمامات المفرغة (Vacuum Tubes) لمعالجة البيانات والعمليات الحسابية، وبالرغم من أن كفاءته لا تقارن بأبسط هاتف ذكي اليوم، إلا أنه مهد الطريق لانطلاق ثورة العصر الرقمي والحواسب الشخصية الحديثة.",
+        },
+      ];
+
+      const categories = ["web", "ai", "history"];
+      const authors = [
+        "كريم ممدوح",
+        "ليلى أنور",
+        "عماد شريف",
+        "شادي رفيق",
+        "هبة نبيل",
+        "أمجد مراد",
+      ];
+      const emojis = ["💻", "🧠", "📚", "⚡", "🔬", "💾", "🌐", "🎨"];
+
+      for (let i = 16; i <= 34; i++) {
+        const cat = categories[i % categories.length];
+        articles.push({
+          id: i,
+          category: cat,
+          emoji: emojis[i % emojis.length],
+          date: `${i} مايو 2026`,
+          author: authors[i % authors.length],
+          title: `تقرير تقني متقدم رقم ${i} في علوم الـ ${
+            cat === "web"
+              ? "ويب وتطوير الواجهات"
+              : cat === "ai"
+              ? "الذكاء الاصطناعي وخوارزمياته"
+              : "التاريخ البرمجي للحواسب"
+          }`,
+          excerpt: `استعراض ممارسات وأدوات حديثة في مجال الـ ${cat} تساهم في تطوير المشاريع الرقمية المعقدة بذكاء وكفاءة عالية...`,
+          fullContent: `هذا المقال يمثل مراجعة فنية شاملة وموسعة للعدد ${i}. نناقش فيه المنهجيات المعمارية الحديثة، ونستعرض بالتفصيل كيف تساهم هذه الأدوات البرمجية المبتكرة في حل التحديات الحقيقية التي تواجه المطورين والمهندسين في بيئات العمل البرمجية الحالية، مع التركيز على كفاءة الأداء وسرعة التنفيذ والتوافق البرمجي المستقبلي.`,
+        });
+      }
+
+      function displayArticles(data) {
+        const grid = document.getElementById("blogGrid");
+        grid.innerHTML = "";
+
+        data.forEach((article) => {
+          const card = document.createElement("div");
+          card.className = "blog-card";
+          card.id = `card-${article.id}`;
+
+          card.innerHTML = `
+                    <div class="blog-header">${article.emoji}</div>
+                    <div class="blog-body">
+                        <div class="blog-date">${article.date}</div>
+                        <h3>${article.title}</h3>
+                        <p class="blog-excerpt">${article.excerpt}</p>
+                        
+                        <div class="blog-full-content">
+                            <p>${article.fullContent}</p>
+                        </div>
+
+                        <div class="blog-footer">
+                            <span class="blog-author">بواسطة: ${article.author}</span>
+                            <button class="read-more" onclick="toggleArticle(${article.id}, event)">اقرأ المزيد ←</button>
+                        </div>
+                    </div>
+                `;
+          grid.appendChild(card);
+        });
+      }
+
+      function toggleArticle(id, event) {
+        event.stopPropagation();
+        const card = document.getElementById(`card-${id}`);
+        const button = event.target;
+
+        if (card.classList.contains("expanded")) {
+          card.classList.remove("expanded");
+          button.innerHTML = "اقرأ المزيد ←";
+        } else {
+          card.classList.add("expanded");
+          button.innerHTML = "عرض أقل ↑";
+        }
+      }
+
+      function filterPosts(category, event) {
+        const buttons = document.querySelectorAll(".filter-btn");
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+
+        if (category === "all") {
+          displayArticles(articles);
+        } else {
+          const filtered = articles.filter(
+            (item) => item.category === category
+          );
+          displayArticles(filtered);
+        }
+      }
+
+      // ==========================================
+      // جافا سكريبت آمن ومحمي من التكرار والتعارض
+      // ==========================================
+      document.addEventListener("DOMContentLoaded", function () {
+        const themeToggle = document.getElementById("themeToggle");
+
+        // التحقق من الثيم المحفوظ وتطبيقه فوراً عند تحميل الصفحة
+        if (localStorage.getItem("theme") === "dark") {
+          document.body.classList.add("dark-theme");
+          if (themeToggle) themeToggle.innerHTML = "☀️ الوضع الفاتح";
+        } else {
+          document.body.classList.remove("dark-theme");
+          if (themeToggle) themeToggle.innerHTML = "🌙 الوضع الليلي";
+        }
+
+        // إضافة مستمع الأحداث بشرط عدم تكراره لحل مشكلة الـ Double-Toggle
+        if (themeToggle && !themeToggle.dataset.listenerActive) {
+          themeToggle.dataset.listenerActive = "true"; // علامة حماية
+
+          themeToggle.addEventListener("click", function () {
+            document.body.classList.toggle("dark-theme");
+
+            if (document.body.classList.contains("dark-theme")) {
+              localStorage.setItem("theme", "dark");
+              themeToggle.innerHTML = "☀️ الوضع الفاتح";
+            } else {
+              localStorage.setItem("theme", "light");
+              themeToggle.innerHTML = "🌙 الوضع الليلي";
+            }
+          });
+        }
+
+        // قائمة الموبايل المتجاوبة
+        const navToggle = document.getElementById("navToggle");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (navToggle && navMenu && !navToggle.dataset.listenerActive) {
+          navToggle.dataset.listenerActive = "true";
+          navToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+            navToggle.classList.toggle("open");
+          });
+        }
+      });
+
+      window.onload = function () {
+        displayArticles(articles);
+      };
+    </script>
+  </body>
+</html>
