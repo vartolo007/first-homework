@@ -569,5 +569,18 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.querySelector('.nav-menu');
+
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+        });
+      }
+    </script>
+
+  </body>
+</html>
   </body>
 </html>
